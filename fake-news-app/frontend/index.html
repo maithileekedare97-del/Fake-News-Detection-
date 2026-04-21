@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fake News Detector</title>
+</head>
+<body>
+
+<h1>📰 Fake News Detection</h1>
+
+<textarea id="text" rows="10" cols="50"></textarea><br><br>
+
+<button onclick="predict()">Check</button>
+
+<h2 id="result"></h2>
+
+<script>
+async function predict() {
+    let text = document.getElementById("text").value;
+
+    let response = await fetch("https://your-api.onrender.com/predict", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ text: text })
+    });
+
+    let data = await response.json();
+
+    document.getElementById("result").innerText =
+        data.prediction + " (Confidence: " + data.confidence + "%)";
+}
+</script>
+
+</body>
+</html>
